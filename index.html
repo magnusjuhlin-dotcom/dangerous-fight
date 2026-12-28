@@ -157,11 +157,10 @@
                     <button id="btn-weapons" class="btn btn-secondary neon-btn-orange">SAMURAI-DOJO</button>
                     <button id="btn-cannons" class="btn btn-secondary neon-btn-cyan">SVÄRDS&shy;VÅG-BUTIK</button>
                 </div>
-                <div class="play-box play-box-five">
+                <div class="play-box play-box-shops">
                     <div class="play-box-title">BUTIKER</div>
                     <button id="btn-upgrades" class="btn btn-secondary neon-btn-green">UPPGRADE&shy;RINGAR</button>
                     <button id="btn-reinforce" class="btn btn-secondary neon-btn-pink">EXTRA SAMURAJ</button>
-                    <button id="btn-coin-shop" class="btn btn-secondary neon-btn-orange">SAMURAJ-BUTIK 💰</button>
                     <button id="btn-helper-shop" class="btn btn-secondary neon-btn-cyan">HJÄLPMEDEL 🧰</button>
                     <button id="btn-cheat-shop" class="btn btn-secondary neon-btn-pink">FUSK 😈</button>
                 </div>
@@ -463,33 +462,25 @@
             </div>
         </div>
 
-        <!-- Fusk-butik: cheats for real money (Google Play), kept for good -->
+        <!-- Fusk-butik: cheats for Cyber-Credits, kept for good -->
         <div id="cheat-shop-screen" class="overlay-screen hidden">
             <h2>FUSK 😈</h2>
-            <p class="section-desc">Köp fusk för riktiga pengar. Du köper det en gång och har det för alltid. Slå på och av fusket innan en match mot datorn – det fungerar aldrig online.<br><b>Fråga en vuxen innan du köper.</b></p>
+            <p class="section-desc">Köp fusk för Cyber-Credits ⚡. Du köper det en gång och har det för alltid. Slå på och av fusket innan en match mot datorn – det fungerar aldrig online.</p>
             <div class="weapons-grid" id="cheat-shop-grid"></div>
             <p class="lobby-status" id="cheat-shop-status"></p>
+            <div class="credits-display">Dina Cyber-Credits: <span id="credits-cheatshop-val">0</span> ⚡</div>
             <button id="btn-cheat-shop-back" class="btn btn-secondary back-btn">TILLBAKA</button>
         </div>
 
-        <!-- Hjälpmedel-butik: one-match boosts for real money (Google Play) -->
+        <!-- Hjälpmedel-butik: one-match boosts for Cyber-Credits -->
         <div id="helper-shop-screen" class="overlay-screen hidden">
             <h2>HJÄLPMEDEL</h2>
-            <p class="section-desc">Köp hjälpmedel för riktiga pengar och slå på dem innan en match mot datorn. Varje hjälpmedel räcker en match.<br><b>Fråga en vuxen innan du köper.</b></p>
+            <p class="section-desc">Köp hjälpmedel för Cyber-Credits ⚡ och slå på dem innan en match mot datorn. Varje hjälpmedel räcker en match.</p>
             <div class="credits-display">Du har: <span id="helper-owned"></span></div>
             <div class="weapons-grid" id="helper-shop-grid"></div>
             <p class="lobby-status" id="helper-shop-status"></p>
+            <div class="credits-display">Dina Cyber-Credits: <span id="credits-helpershop-val">0</span> ⚡</div>
             <button id="btn-helper-shop-back" class="btn btn-secondary back-btn">TILLBAKA</button>
-        </div>
-
-        <!-- Samuraj-butik: Cyber-Credits for real money (Google Play) -->
-        <div id="coin-shop-screen" class="overlay-screen hidden">
-            <h2>SAMURAJ-BUTIK</h2>
-            <p class="section-desc">Köp Cyber-Credits ⚡ för riktiga pengar. Största paketet ger tre gånger så mycket per krona!<br><b>Fråga en vuxen innan du köper.</b></p>
-            <div class="weapons-grid" id="coin-shop-grid"></div>
-            <p class="lobby-status" id="coin-shop-status"></p>
-            <div class="credits-display">Dina Cyber-Credits: <span id="credits-coinshop-val">0</span> ⚡</div>
-            <button id="btn-coin-shop-back" class="btn btn-secondary back-btn">TILLBAKA</button>
         </div>
 
         <!-- PERSISTENT UPGRADES OVERLAY -->
@@ -756,6 +747,6 @@
         </div>
     </div>
     <!-- Core Game Scripts loaded as ES6 modules -->
-    <script src="src/bundle.js?v=82"></script>
+    <script src="src/bundle.js?v=83"></script>
 </body>
 </html>

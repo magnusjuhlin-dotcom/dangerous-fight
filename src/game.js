@@ -4,7 +4,7 @@ import { CanvasController } from './canvas.js';
 import { AudioSynth } from './audio.js';
 import { InputController } from './input.js';
 import { UpgradeManager } from './upgrades.js';
-import { CreditStore, CREDIT_PACKS, HELPERS, HELPER_PACKS, CHEATS, CHEAT_PACKS } from './store.js';
+import { CreditStore, HELPERS, HELPER_PACKS, CHEATS, CHEAT_PACKS } from './store.js';
 import { I18n } from './i18n.js';
 import { Trailer } from './trailer.js';
 import { Settings } from './settings.js';
@@ -114,7 +114,6 @@ class Game {
             { screen: 'cannons-menu', open: 'btn-cannons' },
             { screen: 'upgrades-menu', open: 'btn-upgrades' },
             { screen: 'reinforce-screen', open: 'btn-reinforce' },
-            { screen: 'coin-shop-screen', open: 'btn-coin-shop' },
             { screen: 'helper-shop-screen', open: 'btn-helper-shop' },
             { screen: 'cheat-shop-screen', open: 'btn-cheat-shop' },
             { screen: 'missions-screen', open: 'btn-missions' },
@@ -599,15 +598,11 @@ class Game {
         });
 
         // Cannons menu
-        // Samuraj-butik: Cyber-Credits for real money via Google Play
-        this.creditStore = new CreditStore(this.upgradeMgr, () => {
-            if (!this.uiCtrl.screens.coinshop.classList.contains('hidden')) this.renderCreditShop();
-            if (!this.uiCtrl.screens.helpershop.classList.contains('hidden')) this.renderHelperShop();
-            if (!this.uiCtrl.screens.cheatshop.classList.contains('hidden')) this.renderCheatShop();
-        });
+        // Hjälpmedel and fusk, bought with Cyber-Credits
+        this.creditStore = new CreditStore(this.upgradeMgr);
         document.getElementById('btn-cheat-shop').addEventListener('click', () => {
             this.audioSynth.playClick();
-            this.creditStore.refresh();
+            this.creditStore.status = ''; // (an old message is not news any more)
             this.renderCheatShop();
             this.uiCtrl.showScreen('cheatshop');
         });
@@ -617,7 +612,7 @@ class Game {
         });
         document.getElementById('btn-helper-shop').addEventListener('click', () => {
             this.audioSynth.playClick();
-            this.creditStore.refresh();
+            this.creditStore.status = ''; // (an old message is not news any more)
             this.renderHelperShop();
             this.uiCtrl.showScreen('helpershop');
         });
@@ -625,17 +620,6 @@ class Game {
             this.audioSynth.playClick();
             this.uiCtrl.showScreen('menu');
         });
-        document.getElementById('btn-coin-shop').addEventListener('click', () => {
-            this.audioSynth.playClick();
-            this.creditStore.refresh();
-            this.renderCreditShop();
-            this.uiCtrl.showScreen('coinshop');
-        });
-        document.getElementById('btn-coin-shop-back').addEventListener('click', () => {
-            this.audioSynth.playClick();
-            this.uiCtrl.showScreen('menu');
-        });
-
         document.getElementById('btn-cannons').addEventListener('click', () => {
             this.audioSynth.playClick();
             this.uiCtrl.renderCannonShop(this.upgradeMgr, (key) => this.handleCannonArsenal(key), this.audioSynth);
@@ -1429,15 +1413,17 @@ class Game {
 
     renderHelperShop() {
         this.uiCtrl.renderHelperShop(this.creditStore, HELPER_PACKS, HELPERS, (pack) => {
-            this.audioSynth.playClick();
-            if (this.creditStore.canBuy(pack)) this.creditStore.buy(pack);
+            if (this.creditStore.buy(pack)) this.audioSynth.playUpgrade();
+            else this.audioSynth.playClick();
+            this.renderHelperShop();
         });
     }
 
     renderCheatShop() {
-        this.uiCtrl.renderCheatShop(this.creditStore, CHEAT_PACKS, CHEATS, (pack, have) => {
-            this.audioSynth.playClick();
-            if (!have && this.creditStore.canBuy(pack)) this.creditStore.buy(pack);
+        this.uiCtrl.renderCheatShop(this.creditStore, CHEAT_PACKS, CHEATS, (pack) => {
+            if (this.creditStore.buy(pack)) this.audioSynth.playUpgrade();
+            else this.audioSynth.playClick();
+            this.renderCheatShop();
         });
     }
 
@@ -1527,14 +1513,6 @@ class Game {
             this.particles.spawnDamageText(p.x, p.y - 70, used.join(' '), '#39ff14', 1.4);
             this.audioSynth.playUpgrade();
         }
-    }
-
-    renderCreditShop() {
-        this.uiCtrl.renderCreditShop(this.creditStore, CREDIT_PACKS, (pack) => {
-            if (!this.creditStore.canBuy(pack)) { this.audioSynth.playClick(); return; }
-            this.audioSynth.playClick();
-            this.creditStore.buy(pack);
-        });
     }
 
     // The extra samurai for sale: same warriors as the dojo

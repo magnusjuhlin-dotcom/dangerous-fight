@@ -522,7 +522,8 @@ h2 {
 }
 /* BUTIKER has five buttons: five in a row were cut off on a phone
    ("UPPGRI", "HJÄLPI"), so three on top and two below */
-.play-box-five .btn { flex: 1 1 28%; }
+/* four long names: two and two */
+.play-box-shops .btn { flex: 1 1 40%; }
 @media (max-width: 400px) {
     .play-box .btn { letter-spacing: 0; padding-left: 2px; padding-right: 2px; }
 }

@@ -11,7 +11,6 @@ export class UIController {
             join: document.getElementById('join-room-screen'),
             weapons: document.getElementById('weapons-menu'), // Garage
             cannons: document.getElementById('cannons-menu'),
-            coinshop: document.getElementById('coin-shop-screen'),
             helpershop: document.getElementById('helper-shop-screen'),
             cheatshop: document.getElementById('cheat-shop-screen'),
             reinforce: document.getElementById('reinforce-screen'),
@@ -295,50 +294,12 @@ export class UIController {
     }
 
     // Populate cannon shop elements and handle selections
-    // Samuraj-butik: one card per credit pack. Cards only react when Google
-    // Play can actually sell (see CreditStore); otherwise the status says why.
-    renderCreditShop(store, packs, onBuy) {
-        const grid = document.getElementById('coin-shop-grid');
-        if (!grid) return;
-        const creditsEl = document.getElementById('credits-coinshop-val');
-        if (creditsEl) creditsEl.innerText = store.upgradeMgr.state.credits;
-        const statusEl = document.getElementById('coin-shop-status');
-        if (statusEl) statusEl.innerText = store.status;
-
-        // The cards are rebuilt (also when the prices arrive from Google Play):
-        // put the gamepad focus ring back on the same card afterwards
-        const focusIdx = [...grid.children].findIndex((el) => el.classList.contains('gp-focus'));
-        grid.innerHTML = '';
-        packs.forEach((pack, i) => {
-            const card = document.createElement('div');
-            const buyable = store.canBuy(pack);
-            card.className = 'weapon-card' + (pack.badge ? ' selected' : '') + (buyable ? '' : ' locked') + (i === focusIdx ? ' gp-focus' : '');
-            const glow = document.createElement('div');
-            glow.className = 'weapon-glow ' + (pack.badge ? 'cyan' : 'orange');
-            card.appendChild(glow);
-            const title = document.createElement('h3');
-            title.innerText = `⚡ ${pack.credits.toLocaleString('sv-SE')} CREDITS`;
-            card.appendChild(title);
-            if (pack.badge) {
-                const badge = document.createElement('div');
-                badge.className = 'stat-row';
-                badge.innerText = `${pack.badge} Bästa köpet`;
-                card.appendChild(badge);
-            }
-            const cost = document.createElement('div');
-            cost.className = 'weapon-cost';
-            cost.innerText = buyable ? `KÖP FÖR ${store.prices[pack.id]}` : pack.price;
-            card.appendChild(cost);
-            card.addEventListener('click', () => onBuy(pack));
-            grid.appendChild(card);
-        });
-    }
-
-    // Hjälpmedel-butik: one card per pack, sold through Google Play like the credits
+    // Hjälpmedel-butik: one card per pack, paid with Cyber-Credits
     renderHelperShop(store, packs, helpers, onBuy) {
         const grid = document.getElementById('helper-shop-grid');
         if (!grid) return;
         const owned = store.upgradeMgr.state.helpers || {};
+        document.getElementById('credits-helpershop-val').innerText = store.upgradeMgr.state.credits;
         const ownedEl = document.getElementById('helper-owned');
         if (ownedEl) ownedEl.innerText = Object.keys(helpers).map((k) => `${helpers[k].icon} ${owned[k] || 0}`).join('   ');
         const statusEl = document.getElementById('helper-shop-status');
@@ -367,7 +328,7 @@ export class UIController {
             card.appendChild(desc);
             const cost = document.createElement('div');
             cost.className = 'weapon-cost';
-            cost.innerText = buyable ? `KÖP FÖR ${store.prices[pack.id]}` : pack.price;
+            cost.innerText = `${buyable ? 'KÖP FÖR' : 'Kostar'} ⚡ ${store.price(pack)}`;
             card.appendChild(cost);
             card.addEventListener('click', () => onBuy(pack));
             grid.appendChild(card);
@@ -378,15 +339,15 @@ export class UIController {
     renderCheatShop(store, packs, cheats, onBuy) {
         const grid = document.getElementById('cheat-shop-grid');
         if (!grid) return;
-        const owned = store.upgradeMgr.state.cheats || {};
+        document.getElementById('credits-cheatshop-val').innerText = store.upgradeMgr.state.credits;
         const statusEl = document.getElementById('cheat-shop-status');
         if (statusEl) statusEl.innerText = store.status;
         const focusIdx = [...grid.children].findIndex((el) => el.classList.contains('gp-focus'));
         grid.innerHTML = '';
         packs.forEach((pack, i) => {
-            const have = pack.cheats.every((k) => owned[k]);
+            const have = store.owns(pack);
             const card = document.createElement('div');
-            const buyable = !have && store.canBuy(pack);
+            const buyable = store.canBuy(pack);
             card.className = 'weapon-card' + (pack.badge || have ? ' selected' : '') + (buyable || have ? '' : ' locked') + (i === focusIdx ? ' gp-focus' : '');
             const glow = document.createElement('div');
             glow.className = 'weapon-glow ' + (pack.badge ? 'cyan' : 'pink');
@@ -400,9 +361,9 @@ export class UIController {
             card.appendChild(desc);
             const cost = document.createElement('div');
             cost.className = 'weapon-cost';
-            cost.innerText = have ? 'DITT ✓' : buyable ? `KÖP FÖR ${store.prices[pack.id]}` : pack.price;
+            cost.innerText = have ? 'DITT ✓' : `${buyable ? 'KÖP FÖR' : 'Kostar'} ⚡ ${store.price(pack)}`;
             card.appendChild(cost);
-            card.addEventListener('click', () => onBuy(pack, have));
+            card.addEventListener('click', () => onBuy(pack));
             grid.appendChild(card);
         });
     }

@@ -25,9 +25,9 @@ const EN_EXACT = {
     "🥾 LAVASKOR": "🥾 LAVA BOOTS",
     "💰 DUBBLA CREDITS": "💰 DOUBLE CREDITS",
     "FUSK 😈": "CHEATS 😈",
-    "Köp fusk för riktiga pengar. Du köper det en gång och har det för alltid. Slå på och av fusket innan en match mot datorn – det fungerar aldrig online.": "Buy cheats for real money. You buy each one once and keep it forever. Switch cheats on and off before a match against the computer – they never work online.",
+    "Köp fusk för Cyber-Credits ⚡. Du köper det en gång och har det för alltid. Slå på och av fusket innan en match mot datorn – det fungerar aldrig online.": "Buy cheats with Cyber-Credits ⚡. You buy each one once and keep it forever. Switch cheats on and off before a match against the computer – they never work online.",
     "FUSK 😈 (tryck för att slå på/av)": "CHEATS 😈 (tap to switch on/off)",
-    "Tack för köpet! Fusket är ditt för alltid. Slå på det innan en match mot datorn.": "Thanks for your purchase! The cheat is yours forever. Switch it on before a match against the computer.",
+    "Fusket är ditt för alltid! Slå på det innan en match mot datorn.": "The cheat is yours forever! Switch it on before a match against the computer.",
     "Din samuraj tar ingen skada alls.": "Your samurai takes no damage at all.",
     "Ditt torn kan inte falla.": "Your tower cannot fall.",
     "Svärdsvågorna tar aldrig slut.": "The sword waves never run out.",
@@ -42,10 +42,10 @@ const EN_EXACT = {
     "🐌 SEG DATOR": "🐌 SLOW COMPUTER",
     "HJÄLPMEDEL 🧰": "POWER-UPS 🧰",
     "HJÄLPMEDEL": "POWER-UPS",
-    "Köp hjälpmedel för riktiga pengar och slå på dem innan en match mot datorn. Varje hjälpmedel räcker en match.": "Buy power-ups for real money and switch them on before a match against the computer. Each power-up lasts one match.",
+    "Köp hjälpmedel för Cyber-Credits ⚡ och slå på dem innan en match mot datorn. Varje hjälpmedel räcker en match.": "Buy power-ups with Cyber-Credits ⚡ and switch them on before a match against the computer. Each power-up lasts one match.",
     "Du har:": "You have:",
     "HJÄLPMEDEL (tryck för att slå på)": "POWER-UPS (tap to switch on)",
-    "Tack för köpet! Slå på hjälpmedlen innan en match mot datorn.": "Thanks for your purchase! Switch the power-ups on before a match against the computer.",
+    "Köpt! Slå på hjälpmedlen innan en match mot datorn.": "Bought! Switch the power-ups on before a match against the computer.",
     "Ditt torn tar ingen skada de första 30 sekunderna.": "Your tower takes no damage for the first 30 seconds.",
     "Börja matchen med 3 laddade svärdsvågor.": "Start the match with 3 charged sword waves.",
     "RASERI-mätaren är full från start.": "The RAGE meter is full from the start.",
@@ -164,7 +164,6 @@ const EN_EXACT = {
     'SVÄRDSVÅG-BUTIK': 'SWORD WAVE SHOP',
     'UPPGRADERINGAR': 'UPGRADES',
     'EXTRA SAMURAJ': 'EXTRA SAMURAI',
-    'SAMURAJ-BUTIK 💰': 'SAMURAI SHOP 💰',
     'HUR SPELAR MAN? ❔': 'HOW TO PLAY? ❔',
     'HÖGSTA VÅG:': 'HIGHEST WAVE:',
 
@@ -292,22 +291,7 @@ const EN_EXACT = {
     '✅ KOMMER VID HALVTID + 20 S KVAR': '✅ JOINS AT HALF TIME + 20 S LEFT',
     'KÖPT – klicka för att välja': 'BOUGHT – click to choose',
 
-    // ---- Samurai shop (real money) ----
-    'SAMURAJ-BUTIK': 'SAMURAI SHOP',
-    'Köp Cyber-Credits ⚡ för riktiga pengar. Största paketet ger tre gånger så mycket per krona!': 'Buy Cyber-Credits ⚡ with real money. The biggest pack gives three times as much for your money!',
-    'Fråga en vuxen innan du köper.': 'Ask a grown-up before you buy.',
-    '3× MER! Bästa köpet': '3× MORE! Best deal',
-    'Ansluter till Google Play…': 'Connecting to Google Play…',
-    'Butiken är inte öppen än. Appen måste först finnas på Google Play.': "The shop isn't open yet. The app has to be on Google Play first.",
-    'Butiken är inte öppen än.': "The shop isn't open yet.",
-    'Köpet väntar på att betalas. Pengarna kommer när det är klart.': 'The purchase is waiting to be paid. Your credits arrive when it is done.',
-    'Köpet väntar på att betalas. Du får det du köpt när betalningen är klar.': 'The purchase is waiting to be paid. You get what you bought when the payment is done.',
-    'Du har redan köpt det här.': 'You have already bought this.',
-    'Köpet gick inte igenom.': "The purchase didn't go through.",
-    'Köpet avbröts.': 'The purchase was cancelled.',
-    'Köp går bara att göra i Android-appen från Google Play.': 'You can only buy in the Android app from Google Play.',
-    'Öppnar Google Play…': 'Opening Google Play…',
-    'Köpet gick inte att starta.': "The purchase couldn't be started.",
+    'Du har inte råd än. Spela matcher och klara uppdrag för fler ⚡': "You can't afford it yet. Play matches and complete missions for more ⚡",
 
     // ---- Upgrades ----
     'Förbättra dina grundläggande system permanent inför striderna.': 'Permanently boost your basic systems for the battles ahead.',
@@ -454,9 +438,6 @@ const EN_PATTERNS = [
     [new RegExp(`^Kostar ⚡ ${N}$`), 'Costs ⚡ $1'],
     [new RegExp(`^Nivå ${N}$`), 'Level $1'],
     [/^KÖP FÖR (.+)$/, 'BUY FOR $1'],
-    [/^(.+) Bästa köpet$/, '$1 Best deal'],
-    [new RegExp(`^Tack för köpet! \\+${N} ⚡$`), 'Thanks for your purchase! +$1 ⚡'],
-    [/^Köpet gick inte igenom \(fel (.+)\)\.$/, "The purchase didn't go through (error $1)."],
 
     // scoreboard
     [new RegExp(`^${N}% Vinst$`), '$1% wins'],
@@ -4357,7 +4338,7 @@ class UpgradeManager {
                     this.state.upgrades = { ...this.state.upgrades, ...parsed.upgrades };
                 }
 
-                // Hjälpmedel and fusk bought for real money (sanitize() checks them).
+                // Hjälpmedel and fusk that were bought (sanitize() checks them).
                 // Without these the helpers left were lost on every restart, and
                 // the fusk switches were reset.
                 if (parsed.helpers && typeof parsed.helpers === 'object') this.state.helpers = parsed.helpers;
@@ -4529,18 +4510,15 @@ class UpgradeManager {
     }
 
     // Hjälpmedel: add a bought pack, or use one up (true when there was one)
-    addHelpers(grants, times = 1) {
-        // (the trailer puts the whole save back when it ends: it replays this log)
-        if (Array.isArray(this.purchaseLog)) this.purchaseLog.push({ helpers: { ...grants }, times });
+    addHelpers(grants) {
         Object.keys(grants || {}).forEach((k) => {
             if (!(k in this.state.helpers)) return;
-            this.state.helpers[k] += Math.max(0, Math.floor(grants[k] * times)) || 0;
+            this.state.helpers[k] += Math.max(0, Math.floor(grants[k])) || 0;
         });
         this.save();
     }
 
     unlockCheats(keys) {
-        if (Array.isArray(this.purchaseLog)) this.purchaseLog.push({ cheats: [...(keys || [])] });
         (keys || []).forEach((k) => { if (k in this.state.cheats) this.state.cheats[k] = true; });
         this.save();
     }
@@ -4736,20 +4714,9 @@ class UpgradeManager {
 
 
 /* --- BUNDLED FROM: src/store.js --- */
-/* DANGEROUS FIGHT - SAMURAJ-BUTIK and HJÄLPMEDEL-BUTIK: real money */
-/* Purchases go through Google Play Billing in the Android app (the native
-   side is AndroidBilling in MainActivity.kt). Everywhere else the shop is
-   shown but cannot sell anything. Credits are only ever added for a purchase
-   Google Play reports as paid, and never twice for the same purchase. */
-
-// The product ids must match the in-app products created in Google Play
-// Console. The prices here are only shown until Google Play reports the
-// real, localised price.
-const CREDIT_PACKS = [
-    { id: 'credits_100', credits: 100, price: '10 kr' },
-    { id: 'credits_300', credits: 300, price: '30 kr' },
-    { id: 'credits_2100', credits: 2100, price: '70 kr', badge: '3× MER!' }
-];
+/* DANGEROUS FIGHT - HJÄLPMEDEL and FUSK shops */
+/* Everything is bought with Cyber-Credits earned by playing. The game has no
+   purchases for real money: it is made for children too. */
 
 // Hjälpmedel: one-match boosts against the computer, bought in packs.
 // Each one is used up when a match starts with it switched on.
@@ -4761,11 +4728,11 @@ const HELPERS = {
 };
 
 const HELPER_PACKS = [
-    { id: 'helper_shield_3', helpers: { shield: 3 }, price: '10 kr' },
-    { id: 'helper_energy_5', helpers: { energy: 5 }, price: '10 kr' },
-    { id: 'helper_rage_3', helpers: { rage: 3 }, price: '15 kr' },
-    { id: 'helper_revive_5', helpers: { revive: 5 }, price: '10 kr' },
-    { id: 'helper_mega', helpers: { shield: 5, energy: 5, rage: 5, revive: 5 }, price: '39 kr', badge: 'MEGA-PAKET' }
+    { id: 'helper_shield_3', helpers: { shield: 3 }, cost: 60 },
+    { id: 'helper_energy_5', helpers: { energy: 5 }, cost: 60 },
+    { id: 'helper_rage_3', helpers: { rage: 3 }, cost: 75 },
+    { id: 'helper_revive_5', helpers: { revive: 5 }, cost: 50 },
+    { id: 'helper_mega', helpers: { shield: 5, energy: 5, rage: 5, revive: 5 }, cost: 250, badge: 'MEGA-PAKET' }
 ];
 
 // Fusk: bought once, yours forever, switched on and off before a match
@@ -4785,182 +4752,60 @@ const CHEATS = {
 };
 
 const CHEAT_PACKS = [
-    { id: 'cheat_god', cheats: ['god'], price: '20 kr' },
-    { id: 'cheat_tower', cheats: ['tower'], price: '20 kr' },
-    { id: 'cheat_energy', cheats: ['energy'], price: '20 kr' },
-    { id: 'cheat_damage', cheats: ['damage'], price: '20 kr' },
-    { id: 'cheat_slow', cheats: ['slow'], price: '20 kr' },
-    { id: 'cheat_speed', cheats: ['speed'], price: '20 kr' },
-    { id: 'cheat_homing', cheats: ['homing'], price: '20 kr' },
-    { id: 'cheat_rage', cheats: ['rage'], price: '20 kr' },
-    { id: 'cheat_freeze', cheats: ['freeze'], price: '20 kr' },
-    { id: 'cheat_lava', cheats: ['lava'], price: '20 kr' },
-    { id: 'cheat_credits', cheats: ['credits'], price: '20 kr' },
-    // (everyone who bought ALLT FUSK gets new cheats too: it unlocks this whole list)
-    { id: 'cheat_all', cheats: ['god', 'tower', 'energy', 'damage', 'slow', 'speed', 'homing', 'rage', 'freeze', 'lava', 'credits'], price: '99 kr', badge: 'ALLT FUSK' }
+    { id: 'cheat_god', cheats: ['god'], cost: 800 },
+    { id: 'cheat_tower', cheats: ['tower'], cost: 700 },
+    { id: 'cheat_energy', cheats: ['energy'], cost: 500 },
+    { id: 'cheat_damage', cheats: ['damage'], cost: 600 },
+    { id: 'cheat_slow', cheats: ['slow'], cost: 400 },
+    { id: 'cheat_speed', cheats: ['speed'], cost: 400 },
+    { id: 'cheat_homing', cheats: ['homing'], cost: 500 },
+    { id: 'cheat_rage', cheats: ['rage'], cost: 500 },
+    { id: 'cheat_freeze', cheats: ['freeze'], cost: 300 },
+    { id: 'cheat_lava', cheats: ['lava'], cost: 250 },
+    { id: 'cheat_credits', cheats: ['credits'], cost: 600 },
+    { id: 'cheat_all', cheats: Object.keys(CHEATS), cost: 4000, badge: 'ALLT FUSK' }
 ];
 
-const ALL_PRODUCTS = [...CREDIT_PACKS, ...HELPER_PACKS, ...CHEAT_PACKS];
-
-const CONNECTING_TEXT = 'Ansluter till Google Play…';
-const NOT_OPEN_TEXT = 'Butiken är inte öppen än. Appen måste först finnas på Google Play.';
-
 class CreditStore {
-    constructor(upgradeMgr, onChange) {
+    constructor(upgradeMgr) {
         this.upgradeMgr = upgradeMgr;
-        this.onChange = onChange; // (statusText) => void, re-render the shop
-        this.prices = {};         // productId -> price text from Google Play
-        this.ready = false;       // Google Play answered with the products
         this.status = '';
-        this.creditedKey = 'dangerous_fight_credited_purchases';
-
-        // The native side calls these (it has no other way into the page)
-        window.onBillingProducts = (json) => this.handleProducts(json);
-        window.onBillingPurchase = (json) => this.handlePurchase(json);
-        window.onBillingOwned = (json) => this.handleOwned(json);
-        window.onBillingPending = () => this.setStatus('Köpet väntar på att betalas. Du får det du köpt när betalningen är klar.');
-        window.onBillingError = (msg) => this.setStatus(msg || 'Köpet gick inte igenom.');
-
-        if (this.hasBilling()) {
-            try { window.AndroidBilling.connect(); } catch (e) {}
-        }
     }
 
-    hasBilling() {
-        return !!(window.AndroidBilling && window.AndroidBilling.buy);
+    owns(pack) {
+        const owned = this.upgradeMgr.state.cheats || {};
+        return !!pack.cheats && pack.cheats.every((k) => owned[k]);
     }
 
-    setStatus(text) {
-        this.status = text;
-        if (this.onChange) this.onChange();
-    }
-
-    // Opening the shop: ask Google Play for the products and prices again
-    refresh() {
-        if (!this.hasBilling()) {
-            this.status = 'Köp går bara att göra i Android-appen från Google Play.';
-            return;
-        }
-        // A fresh visit starts clean: an old "thank you" or error is not news any more
-        this.status = this.ready ? '' : CONNECTING_TEXT;
-        try { window.AndroidBilling.connect(); } catch (e) {}
-    }
-
-    handleProducts(json) {
-        let list = [];
-        try { list = JSON.parse(json) || []; } catch (e) {}
-        this.prices = {};
-        list.forEach((p) => { if (p && p.id) this.prices[p.id] = p.price; });
-        this.ready = ALL_PRODUCTS.some((pack) => this.prices[pack.id]);
-        if (!this.ready) this.setStatus(NOT_OPEN_TEXT);
-        // Products are fetched again on every resume, i.e. right after each
-        // Google Play purchase sheet closes: only clear the connection notices,
-        // never the purchase result ("Tack för köpet!", "Köpet avbröts." ...)
-        else if (this.status === CONNECTING_TEXT || this.status === NOT_OPEN_TEXT) this.setStatus('');
-        else if (this.onChange) this.onChange();
+    // ALLT FUSK never costs more than the fusk that is still missing
+    price(pack) {
+        if (!pack.cheats || pack.cheats.length < 2) return pack.cost;
+        const owned = this.upgradeMgr.state.cheats || {};
+        const missing = CHEAT_PACKS
+            .filter((p) => p.cheats.length === 1 && !owned[p.cheats[0]])
+            .reduce((sum, p) => sum + p.cost, 0);
+        return Math.min(pack.cost, missing);
     }
 
     canBuy(pack) {
-        return this.hasBilling() && this.ready && !!this.prices[pack.id];
+        return !this.owns(pack) && this.upgradeMgr.state.credits >= this.price(pack);
     }
 
+    // Returns true when it was bought; `status` says what happened
     buy(pack) {
-        if (!this.canBuy(pack)) return;
-        this.setStatus('Öppnar Google Play…');
-        try { window.AndroidBilling.buy(pack.id); } catch (e) { this.setStatus('Köpet gick inte att starta.'); }
-    }
-
-    // Everything the Google Play account owns right now (sent after every
-    // purchase query). Fusk that is not in it any more was refunded or
-    // cancelled: lock it again. Fusk handed over in this session stays, in
-    // case this list was asked for just before that purchase went through.
-    handleOwned(json) {
-        let ids = null;
-        try { ids = JSON.parse(json); } catch (e) {}
-        if (!Array.isArray(ids)) return;
-        const keep = new Set(this.deliveredCheats || []);
-        CHEAT_PACKS.forEach((pack) => { if (ids.includes(pack.id)) pack.cheats.forEach((k) => keep.add(k)); });
-        const st = this.upgradeMgr.state;
-        let changed = false;
-        Object.keys(st.cheats || {}).forEach((k) => {
-            if (st.cheats[k] && !keep.has(k)) {
-                st.cheats[k] = false;
-                if (st.cheatsOn) st.cheatsOn[k] = false;
-                changed = true;
-            }
-        });
-        if (changed) {
-            this.upgradeMgr.save();
-            if (this.onChange) this.onChange();
+        if (this.owns(pack)) return false;
+        if (!this.upgradeMgr.spendCredits(this.price(pack))) {
+            this.status = 'Du har inte råd än. Spela matcher och klara uppdrag för fler ⚡';
+            return false;
         }
-    }
-
-    creditedTokens() {
-        // (a damaged value must not stop purchases from being paid out)
-        try {
-            const list = JSON.parse(localStorage.getItem(this.creditedKey));
-            return Array.isArray(list) ? list : [];
-        } catch (e) { return []; }
-    }
-
-    // A paid purchase. Credit it once (remembered by its token, so a purchase
-    // that is delivered again after a crash is not paid out twice), and only
-    // then tell Google Play it has been used up so it can be bought again.
-    handlePurchase(json) {
-        let p = null;
-        try { p = JSON.parse(json); } catch (e) {}
-        if (!p || !p.token) return;
-        const pack = ALL_PRODUCTS.find((x) => x.id === p.productId);
-        if (!pack) return; // not ours: never use up a purchase we did not pay out
-        const done = this.creditedTokens();
-        // Fusk is kept for good: never used up, only acknowledged. Google Play
-        // hands it over again on every start (and after a reinstall), so it
-        // is simply unlocked again every time.
         if (pack.cheats) {
-            const owned = this.upgradeMgr.state.cheats || {};
-            const isNew = !pack.cheats.every((k) => owned[k]);
             this.upgradeMgr.unlockCheats(pack.cheats);
-            this.deliveredCheats = this.deliveredCheats || new Set();
-            pack.cheats.forEach((k) => this.deliveredCheats.add(k));
-            // (an old token can be trimmed off the list below: then only the
-            // fact that the fusk is already unlocked keeps the thanks away)
-            if (!done.includes(p.token)) {
-                done.push(p.token);
-                try { localStorage.setItem(this.creditedKey, JSON.stringify(done.slice(-200))); } catch (e) {}
-            }
-            if (isNew) this.setStatus('Tack för köpet! Fusket är ditt för alltid. Slå på det innan en match mot datorn.');
-            else if (this.onChange) this.onChange();
-            if (!p.acknowledged) {
-                try { if (window.AndroidBilling.acknowledge) window.AndroidBilling.acknowledge(p.token); } catch (e) {}
-            }
-            return;
+            this.status = 'Fusket är ditt för alltid! Slå på det innan en match mot datorn.';
+        } else {
+            this.upgradeMgr.addHelpers(pack.helpers);
+            this.status = 'Köpt! Slå på hjälpmedlen innan en match mot datorn.';
         }
-        if (!done.includes(p.token)) {
-            const qty = Math.max(1, Math.floor(p.quantity || 1)); // multi-quantity purchases
-            if (pack.credits) {
-                const credits = pack.credits * qty;
-                this.upgradeMgr.addCredits(credits);
-                done.push(p.token);
-                try { localStorage.setItem(this.creditedKey, JSON.stringify(done.slice(-200))); } catch (e) {}
-                this.setStatus(`Tack för köpet! +${credits.toLocaleString('sv-SE')} ⚡`);
-            } else {
-                this.upgradeMgr.addHelpers(pack.helpers, qty);
-                done.push(p.token);
-                try { localStorage.setItem(this.creditedKey, JSON.stringify(done.slice(-200))); } catch (e) {}
-                this.setStatus('Tack för köpet! Slå på hjälpmedlen innan en match mot datorn.');
-            }
-        }
-        // The WebView writes localStorage to disk a few seconds late. Use the
-        // purchase up only after that: if the app dies first, Google Play
-        // delivers it again on the next start, and either the credits were
-        // never saved (paid out now) or the token was saved with them (skipped).
-        this.pendingConsume = this.pendingConsume || new Set();
-        if (this.pendingConsume.has(p.token)) return;
-        this.pendingConsume.add(p.token);
-        setTimeout(() => {
-            this.pendingConsume.delete(p.token);
-            try { window.AndroidBilling.consume(p.token); } catch (e) {}
-        }, 10000);
+        return true;
     }
 }
 
@@ -5425,7 +5270,6 @@ class UIController {
             join: document.getElementById('join-room-screen'),
             weapons: document.getElementById('weapons-menu'), // Garage
             cannons: document.getElementById('cannons-menu'),
-            coinshop: document.getElementById('coin-shop-screen'),
             helpershop: document.getElementById('helper-shop-screen'),
             cheatshop: document.getElementById('cheat-shop-screen'),
             reinforce: document.getElementById('reinforce-screen'),
@@ -5709,50 +5553,12 @@ class UIController {
     }
 
     // Populate cannon shop elements and handle selections
-    // Samuraj-butik: one card per credit pack. Cards only react when Google
-    // Play can actually sell (see CreditStore); otherwise the status says why.
-    renderCreditShop(store, packs, onBuy) {
-        const grid = document.getElementById('coin-shop-grid');
-        if (!grid) return;
-        const creditsEl = document.getElementById('credits-coinshop-val');
-        if (creditsEl) creditsEl.innerText = store.upgradeMgr.state.credits;
-        const statusEl = document.getElementById('coin-shop-status');
-        if (statusEl) statusEl.innerText = store.status;
-
-        // The cards are rebuilt (also when the prices arrive from Google Play):
-        // put the gamepad focus ring back on the same card afterwards
-        const focusIdx = [...grid.children].findIndex((el) => el.classList.contains('gp-focus'));
-        grid.innerHTML = '';
-        packs.forEach((pack, i) => {
-            const card = document.createElement('div');
-            const buyable = store.canBuy(pack);
-            card.className = 'weapon-card' + (pack.badge ? ' selected' : '') + (buyable ? '' : ' locked') + (i === focusIdx ? ' gp-focus' : '');
-            const glow = document.createElement('div');
-            glow.className = 'weapon-glow ' + (pack.badge ? 'cyan' : 'orange');
-            card.appendChild(glow);
-            const title = document.createElement('h3');
-            title.innerText = `⚡ ${pack.credits.toLocaleString('sv-SE')} CREDITS`;
-            card.appendChild(title);
-            if (pack.badge) {
-                const badge = document.createElement('div');
-                badge.className = 'stat-row';
-                badge.innerText = `${pack.badge} Bästa köpet`;
-                card.appendChild(badge);
-            }
-            const cost = document.createElement('div');
-            cost.className = 'weapon-cost';
-            cost.innerText = buyable ? `KÖP FÖR ${store.prices[pack.id]}` : pack.price;
-            card.appendChild(cost);
-            card.addEventListener('click', () => onBuy(pack));
-            grid.appendChild(card);
-        });
-    }
-
-    // Hjälpmedel-butik: one card per pack, sold through Google Play like the credits
+    // Hjälpmedel-butik: one card per pack, paid with Cyber-Credits
     renderHelperShop(store, packs, helpers, onBuy) {
         const grid = document.getElementById('helper-shop-grid');
         if (!grid) return;
         const owned = store.upgradeMgr.state.helpers || {};
+        document.getElementById('credits-helpershop-val').innerText = store.upgradeMgr.state.credits;
         const ownedEl = document.getElementById('helper-owned');
         if (ownedEl) ownedEl.innerText = Object.keys(helpers).map((k) => `${helpers[k].icon} ${owned[k] || 0}`).join('   ');
         const statusEl = document.getElementById('helper-shop-status');
@@ -5781,7 +5587,7 @@ class UIController {
             card.appendChild(desc);
             const cost = document.createElement('div');
             cost.className = 'weapon-cost';
-            cost.innerText = buyable ? `KÖP FÖR ${store.prices[pack.id]}` : pack.price;
+            cost.innerText = `${buyable ? 'KÖP FÖR' : 'Kostar'} ⚡ ${store.price(pack)}`;
             card.appendChild(cost);
             card.addEventListener('click', () => onBuy(pack));
             grid.appendChild(card);
@@ -5792,15 +5598,15 @@ class UIController {
     renderCheatShop(store, packs, cheats, onBuy) {
         const grid = document.getElementById('cheat-shop-grid');
         if (!grid) return;
-        const owned = store.upgradeMgr.state.cheats || {};
+        document.getElementById('credits-cheatshop-val').innerText = store.upgradeMgr.state.credits;
         const statusEl = document.getElementById('cheat-shop-status');
         if (statusEl) statusEl.innerText = store.status;
         const focusIdx = [...grid.children].findIndex((el) => el.classList.contains('gp-focus'));
         grid.innerHTML = '';
         packs.forEach((pack, i) => {
-            const have = pack.cheats.every((k) => owned[k]);
+            const have = store.owns(pack);
             const card = document.createElement('div');
-            const buyable = !have && store.canBuy(pack);
+            const buyable = store.canBuy(pack);
             card.className = 'weapon-card' + (pack.badge || have ? ' selected' : '') + (buyable || have ? '' : ' locked') + (i === focusIdx ? ' gp-focus' : '');
             const glow = document.createElement('div');
             glow.className = 'weapon-glow ' + (pack.badge ? 'cyan' : 'pink');
@@ -5814,9 +5620,9 @@ class UIController {
             card.appendChild(desc);
             const cost = document.createElement('div');
             cost.className = 'weapon-cost';
-            cost.innerText = have ? 'DITT ✓' : buyable ? `KÖP FÖR ${store.prices[pack.id]}` : pack.price;
+            cost.innerText = have ? 'DITT ✓' : `${buyable ? 'KÖP FÖR' : 'Kostar'} ⚡ ${store.price(pack)}`;
             card.appendChild(cost);
-            card.addEventListener('click', () => onBuy(pack, have));
+            card.addEventListener('click', () => onBuy(pack));
             grid.appendChild(card);
         });
     }
@@ -7654,7 +7460,6 @@ class Trailer {
         this.active = true;
         this.options = options;
         this.saved = JSON.stringify(g.upgradeMgr.state);
-        g.upgradeMgr.purchaseLog = []; // hjälpmedel/fusk bought meanwhile (see stop)
         this.t0 = performance.now();
         this.step = 0;
         this.nextMove = 0;
@@ -7693,27 +7498,13 @@ class Trailer {
         const g = this.game;
         this.active = false;
         if (this.overlay) this.overlay.classList.add('hidden');
-        // Leave no trace: the save goes back exactly as it was - except for a
-        // Google Play purchase delivered meanwhile, which is paid for (a
-        // trailer match never ends, so nothing else earns credits here)
+        // Leave no trace: the save goes back exactly as it was (a trailer
+        // match never ends and nothing can be bought meanwhile)
         try {
             const saved = JSON.parse(this.saved);
-            const bought = g.upgradeMgr.state.credits - saved.credits;
-            if (bought > 0) saved.credits += bought;
-            // hjälpmedel and fusk are paid for too (the trailer's own match may
-            // have used some hjälpmedel: those come back with the old save)
-            (g.upgradeMgr.purchaseLog || []).forEach((buy) => {
-                if (buy.helpers && saved.helpers) {
-                    Object.keys(buy.helpers).forEach((k) => {
-                        if (k in saved.helpers) saved.helpers[k] += Math.max(0, Math.floor(buy.helpers[k] * buy.times)) || 0;
-                    });
-                }
-                if (buy.cheats && saved.cheats) buy.cheats.forEach((k) => { if (k in saved.cheats) saved.cheats[k] = true; });
-            });
             g.upgradeMgr.state = saved;
             g.upgradeMgr.save();
         } catch (e) {}
-        g.upgradeMgr.purchaseLog = null;
         this.leaveMatch();
         // The perk card acts 200 ms after its click (see startScene): a skip
         // right after a scene change must not let it start a real match
@@ -8149,7 +7940,6 @@ class Game {
             { screen: 'cannons-menu', open: 'btn-cannons' },
             { screen: 'upgrades-menu', open: 'btn-upgrades' },
             { screen: 'reinforce-screen', open: 'btn-reinforce' },
-            { screen: 'coin-shop-screen', open: 'btn-coin-shop' },
             { screen: 'helper-shop-screen', open: 'btn-helper-shop' },
             { screen: 'cheat-shop-screen', open: 'btn-cheat-shop' },
             { screen: 'missions-screen', open: 'btn-missions' },
@@ -8634,15 +8424,11 @@ class Game {
         });
 
         // Cannons menu
-        // Samuraj-butik: Cyber-Credits for real money via Google Play
-        this.creditStore = new CreditStore(this.upgradeMgr, () => {
-            if (!this.uiCtrl.screens.coinshop.classList.contains('hidden')) this.renderCreditShop();
-            if (!this.uiCtrl.screens.helpershop.classList.contains('hidden')) this.renderHelperShop();
-            if (!this.uiCtrl.screens.cheatshop.classList.contains('hidden')) this.renderCheatShop();
-        });
+        // Hjälpmedel and fusk, bought with Cyber-Credits
+        this.creditStore = new CreditStore(this.upgradeMgr);
         document.getElementById('btn-cheat-shop').addEventListener('click', () => {
             this.audioSynth.playClick();
-            this.creditStore.refresh();
+            this.creditStore.status = ''; // (an old message is not news any more)
             this.renderCheatShop();
             this.uiCtrl.showScreen('cheatshop');
         });
@@ -8652,7 +8438,7 @@ class Game {
         });
         document.getElementById('btn-helper-shop').addEventListener('click', () => {
             this.audioSynth.playClick();
-            this.creditStore.refresh();
+            this.creditStore.status = ''; // (an old message is not news any more)
             this.renderHelperShop();
             this.uiCtrl.showScreen('helpershop');
         });
@@ -8660,17 +8446,6 @@ class Game {
             this.audioSynth.playClick();
             this.uiCtrl.showScreen('menu');
         });
-        document.getElementById('btn-coin-shop').addEventListener('click', () => {
-            this.audioSynth.playClick();
-            this.creditStore.refresh();
-            this.renderCreditShop();
-            this.uiCtrl.showScreen('coinshop');
-        });
-        document.getElementById('btn-coin-shop-back').addEventListener('click', () => {
-            this.audioSynth.playClick();
-            this.uiCtrl.showScreen('menu');
-        });
-
         document.getElementById('btn-cannons').addEventListener('click', () => {
             this.audioSynth.playClick();
             this.uiCtrl.renderCannonShop(this.upgradeMgr, (key) => this.handleCannonArsenal(key), this.audioSynth);
@@ -9464,15 +9239,17 @@ class Game {
 
     renderHelperShop() {
         this.uiCtrl.renderHelperShop(this.creditStore, HELPER_PACKS, HELPERS, (pack) => {
-            this.audioSynth.playClick();
-            if (this.creditStore.canBuy(pack)) this.creditStore.buy(pack);
+            if (this.creditStore.buy(pack)) this.audioSynth.playUpgrade();
+            else this.audioSynth.playClick();
+            this.renderHelperShop();
         });
     }
 
     renderCheatShop() {
-        this.uiCtrl.renderCheatShop(this.creditStore, CHEAT_PACKS, CHEATS, (pack, have) => {
-            this.audioSynth.playClick();
-            if (!have && this.creditStore.canBuy(pack)) this.creditStore.buy(pack);
+        this.uiCtrl.renderCheatShop(this.creditStore, CHEAT_PACKS, CHEATS, (pack) => {
+            if (this.creditStore.buy(pack)) this.audioSynth.playUpgrade();
+            else this.audioSynth.playClick();
+            this.renderCheatShop();
         });
     }
 
@@ -9562,14 +9339,6 @@ class Game {
             this.particles.spawnDamageText(p.x, p.y - 70, used.join(' '), '#39ff14', 1.4);
             this.audioSynth.playUpgrade();
         }
-    }
-
-    renderCreditShop() {
-        this.uiCtrl.renderCreditShop(this.creditStore, CREDIT_PACKS, (pack) => {
-            if (!this.creditStore.canBuy(pack)) { this.audioSynth.playClick(); return; }
-            this.audioSynth.playClick();
-            this.creditStore.buy(pack);
-        });
     }
 
     // The extra samurai for sale: same warriors as the dojo

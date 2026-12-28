@@ -97,7 +97,7 @@ export class UpgradeManager {
                     this.state.upgrades = { ...this.state.upgrades, ...parsed.upgrades };
                 }
 
-                // Hjälpmedel and fusk bought for real money (sanitize() checks them).
+                // Hjälpmedel and fusk that were bought (sanitize() checks them).
                 // Without these the helpers left were lost on every restart, and
                 // the fusk switches were reset.
                 if (parsed.helpers && typeof parsed.helpers === 'object') this.state.helpers = parsed.helpers;
@@ -269,18 +269,15 @@ export class UpgradeManager {
     }
 
     // Hjälpmedel: add a bought pack, or use one up (true when there was one)
-    addHelpers(grants, times = 1) {
-        // (the trailer puts the whole save back when it ends: it replays this log)
-        if (Array.isArray(this.purchaseLog)) this.purchaseLog.push({ helpers: { ...grants }, times });
+    addHelpers(grants) {
         Object.keys(grants || {}).forEach((k) => {
             if (!(k in this.state.helpers)) return;
-            this.state.helpers[k] += Math.max(0, Math.floor(grants[k] * times)) || 0;
+            this.state.helpers[k] += Math.max(0, Math.floor(grants[k])) || 0;
         });
         this.save();
     }
 
     unlockCheats(keys) {
-        if (Array.isArray(this.purchaseLog)) this.purchaseLog.push({ cheats: [...(keys || [])] });
         (keys || []).forEach((k) => { if (k in this.state.cheats) this.state.cheats[k] = true; });
         this.save();
     }

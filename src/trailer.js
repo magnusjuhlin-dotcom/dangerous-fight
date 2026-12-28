@@ -50,7 +50,6 @@ export class Trailer {
         this.active = true;
         this.options = options;
         this.saved = JSON.stringify(g.upgradeMgr.state);
-        g.upgradeMgr.purchaseLog = []; // hjälpmedel/fusk bought meanwhile (see stop)
         this.t0 = performance.now();
         this.step = 0;
         this.nextMove = 0;
@@ -89,27 +88,13 @@ export class Trailer {
         const g = this.game;
         this.active = false;
         if (this.overlay) this.overlay.classList.add('hidden');
-        // Leave no trace: the save goes back exactly as it was - except for a
-        // Google Play purchase delivered meanwhile, which is paid for (a
-        // trailer match never ends, so nothing else earns credits here)
+        // Leave no trace: the save goes back exactly as it was (a trailer
+        // match never ends and nothing can be bought meanwhile)
         try {
             const saved = JSON.parse(this.saved);
-            const bought = g.upgradeMgr.state.credits - saved.credits;
-            if (bought > 0) saved.credits += bought;
-            // hjälpmedel and fusk are paid for too (the trailer's own match may
-            // have used some hjälpmedel: those come back with the old save)
-            (g.upgradeMgr.purchaseLog || []).forEach((buy) => {
-                if (buy.helpers && saved.helpers) {
-                    Object.keys(buy.helpers).forEach((k) => {
-                        if (k in saved.helpers) saved.helpers[k] += Math.max(0, Math.floor(buy.helpers[k] * buy.times)) || 0;
-                    });
-                }
-                if (buy.cheats && saved.cheats) buy.cheats.forEach((k) => { if (k in saved.cheats) saved.cheats[k] = true; });
-            });
             g.upgradeMgr.state = saved;
             g.upgradeMgr.save();
         } catch (e) {}
-        g.upgradeMgr.purchaseLog = null;
         this.leaveMatch();
         // The perk card acts 200 ms after its click (see startScene): a skip
         // right after a scene change must not let it start a real match

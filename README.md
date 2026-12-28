@@ -73,9 +73,10 @@ Huvudmenyn är fyra små rutor: **SPELA**, **ARENA**, **BUTIKER** och **MER**. S
 - **Svärdsvåg-butik** – köp tekniker (plasma, dubbel, trio, hagel, sniper, bakåt). **Max 2 aktiva samtidigt**, båda avfyras vid varje skott.
 - **Uppgraderingar** – torn-pansar, snabbladdning, credits-bonus. Ingen övre nivå, priset stiger ~35 % per nivå.
 - **Extra samuraj** – köp en lagkamrat (Cyber Ronin 400, Shadow Ninja 500, Armored Shogun 700 ⚡). Den valda hoppar in i ditt lag vid halva tiden och en till med 20 sekunder kvar (matcher mot datorn).
-- **Samuraj-butik 💰** – Credits för riktiga pengar via Google Play (se nedan).
-- **Hjälpmedel 🧰** – hjälpmedel för riktiga pengar via Google Play: 🛡️ Tornsköld (tornet tar ingen skada i 30 s, 3 st 10 kr), ⚡ Full energi (börja med 3 svärdsvågor, 5 st 10 kr), 🔥 Raseri direkt (full RASERI-mätare från start, 3 st 15 kr), ❤️ Snabb återuppståndelse (tillbaka efter 1 s i stället för 3, 5 st 10 kr) och 🧰 Mega-paket (5 av varje, 39 kr). Slå på dem på perk-skärmen före en match mot datorn – varje hjälpmedel räcker en match. Går inte att använda online.
-- **Fusk 😈** – fusk för riktiga pengar via Google Play, köps en gång och är ditt för alltid: 👑 Gudsläge (ingen skada), 🏰 Odödligt torn, ♾️ Oändlig energi, 💥 Superskada (3× skada), 🐌 Seg dator, 💨 Superfart (50 % snabbare dash), 🎯 Målsökande svärdsvågor, 🔥 Evigt raseri, 🧊 Fryst dator (står still de första 15 s), 🥾 Lavaskor (gå genom lavan) och 💰 Dubbla credits – 20 kr styck eller 😈 Allt fusk för 99 kr (får även alla fusk som kommer senare). Slå på och av fusket på perk-skärmen före en match mot datorn (valet sparas). Fungerar aldrig online, i lagmatch eller med 2 spelare.
+- **Hjälpmedel 🧰** – 🛡️ Tornsköld (tornet tar ingen skada i 30 s, 3 st 60 ⚡), ⚡ Full energi (börja med 3 svärdsvågor, 5 st 60 ⚡), 🔥 Raseri direkt (full RASERI-mätare från start, 3 st 75 ⚡), ❤️ Snabb återuppståndelse (tillbaka efter 1 s i stället för 3, 5 st 50 ⚡) och 🧰 Mega-paket (5 av varje, 250 ⚡). Slå på dem på perk-skärmen före en match mot datorn – varje hjälpmedel räcker en match. Går inte att använda online.
+- **Fusk 😈** – köps en gång och är ditt för alltid: 👑 Gudsläge (ingen skada, 800 ⚡), 🏰 Odödligt torn (700), 💥 Superskada (3× skada, 600), 💰 Dubbla credits (600), ♾️ Oändlig energi (500), 🎯 Målsökande svärdsvågor (500), 🔥 Evigt raseri (500), 🐌 Seg dator (400), 💨 Superfart (50 % snabbare dash, 400), 🧊 Fryst dator (står still de första 15 s, 300) och 🥾 Lavaskor (gå genom lavan, 250) – eller 😈 Allt fusk för 4000 ⚡ (aldrig dyrare än det fusk som saknas). Slå på och av fusket på perk-skärmen före en match mot datorn (valet sparas). Fungerar aldrig online, i lagmatch eller med 2 spelare.
+
+Inget i spelet köps för riktiga pengar: spelet är till för barn också. Priserna står i `src/store.js`.
 
 ### Poängtavla
 Topp-10 matcher sparas lokalt. Hamnar du på **pallplats (topp 3)** får du skriva ditt namn direkt på resultatskärmen.
@@ -103,15 +104,6 @@ npx --yes serve -l 5173 .
 node build.js
 ```
 Skapar `src/bundle.js`, kopierar `index.html`, `style.css`, `src/` och `assets/` till `android/app/src/main/assets/`. Bumpa gärna `?v=NN` på bundle-scriptet i `index.html` så telefonen inte cachar gammal kod.
-
-### Samuraj-butik (köp Credits för riktiga pengar)
-Köpen går via Google Play Billing i Android-appen (`src/store.js` + `AndroidBilling` i `MainActivity.kt`). På webben och Xbox visas butiken, men den kan inte sälja något. För att öppna den behöver en vuxen:
-1. Skapa ett konto i [Google Play Console](https://play.google.com/console) (engångsavgift) och en betalningsprofil (bankuppgifter).
-2. Lägga upp appen (`com.leanic.dangerousfight`) med en signerad AAB, minst på ett internt testspår.
-3. Under *Monetisera → Produkter i appen* skapa engångsprodukter (förbrukningsbara) och aktivera dem: `credits_100` (10 kr), `credits_300` (30 kr), `credits_2100` (70 kr), och för Hjälpmedel-butiken `helper_shield_3` (10 kr), `helper_energy_5` (10 kr), `helper_rage_3` (15 kr), `helper_revive_5` (10 kr), `helper_mega` (39 kr), och för Fusk-butiken `cheat_god`, `cheat_tower`, `cheat_energy`, `cheat_damage`, `cheat_slow`, `cheat_speed`, `cheat_homing`, `cheat_rage`, `cheat_freeze`, `cheat_lava`, `cheat_credits` (20 kr styck) och `cheat_all` (99 kr). Fusket förbrukas aldrig – appen bekräftar (acknowledge) köpet så att det finns kvar för alltid, även om appen installeras om.
-4. Lägga till sig själv som licenstestare för att prova köp utan att betala på riktigt.
-
-Credits ges bara för köp som Google Play rapporterar som betalda, och aldrig två gånger för samma köp. Köpen kontrolleras inte mot en egen server, och Credits sparas i telefonen.
 
 ### Spela in egen röst
 Öppna `voice-studio.html` (t.ex. http://localhost:5173/voice-studio.html), spela in varje replik och spara filerna i `assets/voice/`. Kör sedan `node build.js`. En inspelning används alltid före datorrösten: `intro`/`intro-boss` före matchen, `lurvig-kanin` ("Vilken lurvig kanin, va?") efter varje match, och en skärms id (t.ex. `main-menu`) när man trycker 🔊 där. Skärmar utan inspelning läses av datorrösten.

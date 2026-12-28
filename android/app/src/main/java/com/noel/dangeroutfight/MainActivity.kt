@@ -22,20 +22,6 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.android.billingclient.api.AcknowledgePurchaseParams
-import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingClientStateListener
-import com.android.billingclient.api.BillingFlowParams
-import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.ConsumeParams
-import com.android.billingclient.api.PendingPurchasesParams
-import com.android.billingclient.api.ProductDetails
-import com.android.billingclient.api.Purchase
-import com.android.billingclient.api.PurchasesUpdatedListener
-import com.android.billingclient.api.QueryProductDetailsParams
-import com.android.billingclient.api.QueryPurchasesParams
-import org.json.JSONArray
-import org.json.JSONObject
 import java.util.Locale
 
 class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
@@ -48,20 +34,7 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     private var lastPitch = 1.0f
     private var lastRate = 1.0f
 
-    // Samuraj-butik (Google Play Billing). The ids must match the in-app
-    // products in Play Console and CREDIT_PACKS in src/store.js.
     private var webView: WebView? = null
-    private var billing: BillingClient? = null
-    private val creditProducts = listOf(
-        "credits_100", "credits_300", "credits_2100",
-        // Hjälpmedel-butik (HELPER_PACKS in src/store.js)
-        "helper_shield_3", "helper_energy_5", "helper_rage_3", "helper_revive_5", "helper_mega",
-        // Fusk-butik (CHEAT_PACKS in src/store.js): kept for good, never consumed
-        "cheat_god", "cheat_tower", "cheat_energy", "cheat_damage", "cheat_slow",
-        "cheat_speed", "cheat_homing", "cheat_rage", "cheat_freeze", "cheat_lava", "cheat_credits", "cheat_all"
-    )
-    private val productDetails = mutableMapOf<String, ProductDetails>()
-    private var billingConnecting = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -128,7 +101,6 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                         
                         // Add JS Interface for Native Speech
                         addJavascriptInterface(AndroidTTSInterface(), "AndroidTTS")
-                        addJavascriptInterface(AndroidBillingInterface(), "AndroidBilling")
                         addJavascriptInterface(AndroidHapticsInterface(), "AndroidHaptics")
 
                         // Load our localized game inside the WebView
@@ -286,115 +258,6 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
         return params
     }
 
-    // ---- Samuraj-butik: Google Play Billing ----
-
-    // Call window.<fn>(arg) in the page; the argument is passed as a JS string
-    private fun js(fn: String, arg: String) {
-        val quoted = JSONObject.quote(arg)
-        runOnUiThread { webView?.evaluateJavascript("window.$fn && window.$fn($quoted)", null) }
-    }
-
-    private val purchasesListener = PurchasesUpdatedListener { result, purchases ->
-        when (result.responseCode) {
-            BillingClient.BillingResponseCode.OK -> purchases?.forEach { deliver(it) }
-            BillingClient.BillingResponseCode.USER_CANCELED -> js("onBillingError", "Köpet avbröts.")
-            // (the page would otherwise keep showing "Öppnar Google Play…")
-            BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> {
-                js("onBillingError", "Du har redan köpt det här.")
-                queryProductsAndPurchases()
-            }
-            else -> js("onBillingError", "Köpet gick inte igenom (fel ${result.responseCode}).")
-        }
-    }
-
-    // Hand a paid purchase to the page. The page credits it and then calls
-    // consume(); until then Google Play keeps it and delivers it again.
-    private fun deliver(p: Purchase) {
-        when (p.purchaseState) {
-            Purchase.PurchaseState.PURCHASED -> p.products.forEach { id ->
-                val o = JSONObject()
-                o.put("productId", id)
-                o.put("token", p.purchaseToken)
-                o.put("orderId", p.orderId ?: "")
-                o.put("quantity", p.quantity)
-                // (fusk is handed over again on every start: acknowledge it only once)
-                o.put("acknowledged", p.isAcknowledged)
-                js("onBillingPurchase", o.toString())
-            }
-            Purchase.PurchaseState.PENDING -> js("onBillingPending", "")
-            else -> {}
-        }
-    }
-
-    private fun connectBilling() {
-        val client = billing ?: BillingClient.newBuilder(this)
-            .setListener(purchasesListener)
-            .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
-            .enableAutoServiceReconnection()
-            .build()
-            .also { billing = it }
-        if (client.isReady) {
-            queryProductsAndPurchases()
-            return
-        }
-        // A second startConnection() while the first is still connecting is
-        // answered at once with DEVELOPER_ERROR, which would tell the page the
-        // shop is closed. The first connection's answer covers both calls.
-        if (billingConnecting) return
-        billingConnecting = true
-        client.startConnection(object : BillingClientStateListener {
-            override fun onBillingSetupFinished(result: BillingResult) {
-                billingConnecting = false
-                if (result.responseCode == BillingClient.BillingResponseCode.OK) queryProductsAndPurchases()
-                else js("onBillingProducts", "[]")
-            }
-            override fun onBillingServiceDisconnected() {
-                billingConnecting = false
-            }
-        })
-    }
-
-    private fun queryProductsAndPurchases() {
-        val client = billing ?: return
-        val params = QueryProductDetailsParams.newBuilder()
-            .setProductList(creditProducts.map {
-                QueryProductDetailsParams.Product.newBuilder()
-                    .setProductId(it)
-                    .setProductType(BillingClient.ProductType.INAPP)
-                    .build()
-            })
-            .build()
-        client.queryProductDetailsAsync(params) { _, result ->
-            val list = JSONArray()
-            result.productDetailsList.forEach { d ->
-                productDetails[d.productId] = d
-                val price = d.oneTimePurchaseOfferDetails?.formattedPrice ?: return@forEach
-                list.put(JSONObject().put("id", d.productId).put("price", price))
-            }
-            js("onBillingProducts", list.toString())
-        }
-        // Paid but never used up (the app closed mid-purchase, or a pending
-        // payment completed later): deliver it again
-        client.queryPurchasesAsync(
-            QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()
-        ) { result, purchases ->
-            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                purchases.forEach { deliver(it) }
-                // Everything the account owns right now: fusk that was
-                // refunded is no longer in this list and is locked again
-                val owned = JSONArray()
-                purchases.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
-                    .forEach { p -> p.products.forEach { owned.put(it) } }
-                js("onBillingOwned", owned.toString())
-            }
-        }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (billing?.isReady == true) queryProductsAndPurchases()
-    }
-
     // Buzz on hits. The page's navigator.vibrate only works after a tap in
     // the page itself; the native vibrator always does.
     inner class AndroidHapticsInterface {
@@ -419,48 +282,6 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                     vibrator.vibrate(wave, -1)
                 }
             } catch (e: Exception) {
-            }
-        }
-    }
-
-    inner class AndroidBillingInterface {
-        @JavascriptInterface
-        fun connect() {
-            runOnUiThread { connectBilling() }
-        }
-
-        @JavascriptInterface
-        fun buy(productId: String) {
-            runOnUiThread {
-                val details = productDetails[productId]
-                val client = billing
-                if (details == null || client == null || !client.isReady) {
-                    js("onBillingError", "Butiken är inte öppen än.")
-                    return@runOnUiThread
-                }
-                val flow = BillingFlowParams.newBuilder()
-                    .setProductDetailsParamsList(listOf(
-                        BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details).build()
-                    ))
-                    .build()
-                client.launchBillingFlow(this@MainActivity, flow)
-            }
-        }
-
-        // Fusk is kept for good: acknowledged (else Google Play refunds it
-        // after 3 days) but never consumed
-        @JavascriptInterface
-        fun acknowledge(token: String) {
-            runOnUiThread {
-                billing?.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build()) { _ -> }
-            }
-        }
-
-        // Called by the page once the credits are saved
-        @JavascriptInterface
-        fun consume(token: String) {
-            runOnUiThread {
-                billing?.consumeAsync(ConsumeParams.newBuilder().setPurchaseToken(token).build()) { _, _ -> }
             }
         }
     }
@@ -520,7 +341,6 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     }
 
     override fun onDestroy() {
-        billing?.endConnection()
         if (tts != null) {
             tts?.stop()
             tts?.shutdown()
