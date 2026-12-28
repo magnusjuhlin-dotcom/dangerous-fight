@@ -141,7 +141,7 @@ Texter och bilder till *Standardbutiksuppgifter* ligger i `fastlane/metadata/and
 `privacy.html` (svenska och engelska) publiceras med GitHub Pages på https://magnusjuhlin-dotcom.github.io/dangerous-fight/privacy.html – den adressen anges i Play Console under *Appens innehåll → Integritetspolicy*. Uppdatera sidan om spelet börjar samla in eller dela nya uppgifter.
 
 ### Felsöka på telefonen
-WebView-debugging är på i appen. Öppna `chrome://inspect` i Chrome på datorn med telefonen ansluten för konsol och DevTools mot spelet. I konsolen finns spelobjektet som `game` (t.ex. `game.gameState`, `game.player.hp`).
+WebView-debugging är på i debug-bygget (inte i appen från Google Play). Öppna `chrome://inspect` i Chrome på datorn med telefonen ansluten för konsol och DevTools mot spelet. I konsolen finns spelobjektet som `game` (t.ex. `game.gameState`, `game.player.hp`).
 
 ### Filstruktur
 ```

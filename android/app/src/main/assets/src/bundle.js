@@ -100,6 +100,7 @@ const EN_EXACT = {
     'HÄMTA': 'CLAIM',
     'HÄMTAD ✓': 'CLAIMED ✓',
     'INSTÄLLNINGAR': 'SETTINGS',
+    'INTEGRITETSPOLICY': 'PRIVACY POLICY',
     'Inställningar': 'Settings',
     'Musik': 'Music',
     'Ljudeffekter': 'Sound effects',
@@ -9368,7 +9369,7 @@ class Game {
     }
 
     gamepadFocusables(screen) {
-        return [...screen.querySelectorAll('button, .weapon-card, input')]
+        return [...screen.querySelectorAll('button, a.btn, .weapon-card, input')]
             .filter(el => !el.disabled && !el.closest('.hidden') && el.offsetParent !== null);
     }
 

@@ -1,11 +1,15 @@
 package com.noel.dangeroutfight
 
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -65,8 +69,11 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
         // Initialize TextToSpeech
         tts = TextToSpeech(this, this)
 
-        // Enable WebView debugging for diagnostic inspects
-        WebView.setWebContentsDebuggingEnabled(true)
+        // WebView debugging (chrome://inspect) only in debug builds, never in
+        // the app on Google Play
+        WebView.setWebContentsDebuggingEnabled(
+            (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        )
 
         // Enable immersive full-screen mode (hide status bar, navigation bar, sticky swipe)
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
@@ -85,7 +92,20 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
                             ViewGroup.LayoutParams.MATCH_PARENT,
                             ViewGroup.LayoutParams.MATCH_PARENT
                         )
-                        webViewClient = WebViewClient()
+                        // Web links (the privacy policy) open in the phone's browser,
+                        // so the game itself is never replaced by a web page
+                        webViewClient = object : WebViewClient() {
+                            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                                val scheme = request.url.scheme
+                                if (scheme != "https" && scheme != "http") return false
+                                try {
+                                    startActivity(Intent(Intent.ACTION_VIEW, request.url))
+                                } catch (e: ActivityNotFoundException) {
+                                    // no browser on the device: stay in the game
+                                }
+                                return true
+                            }
+                        }
                         // Without a WebChromeClient the WebView drops alert()/confirm()
                         // silently (confirm() answers false): "NOLLSTÄLL STATISTIK" did nothing
                         webChromeClient = WebChromeClient()

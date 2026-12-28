@@ -1334,7 +1334,7 @@ class Game {
     }
 
     gamepadFocusables(screen) {
-        return [...screen.querySelectorAll('button, .weapon-card, input')]
+        return [...screen.querySelectorAll('button, a.btn, .weapon-card, input')]
             .filter(el => !el.disabled && !el.closest('.hidden') && el.offsetParent !== null);
     }
 

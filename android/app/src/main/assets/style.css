@@ -459,6 +459,7 @@ h2 {
 .missions-badge.hidden { display: none; }
 
 /* Settings */
+#link-privacy { margin: 12px 0; font-size: 0.8rem; text-decoration: none; }
 .settings-list {
     display: flex;
     flex-direction: column;

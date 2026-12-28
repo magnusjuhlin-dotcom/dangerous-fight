@@ -98,6 +98,7 @@ export const EN_EXACT = {
     'HÄMTA': 'CLAIM',
     'HÄMTAD ✓': 'CLAIMED ✓',
     'INSTÄLLNINGAR': 'SETTINGS',
+    'INTEGRITETSPOLICY': 'PRIVACY POLICY',
     'Inställningar': 'Settings',
     'Musik': 'Music',
     'Ljudeffekter': 'Sound effects',
